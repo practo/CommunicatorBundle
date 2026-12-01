@@ -40,7 +40,7 @@ class SmsCredit extends Base
 
     public function insertPractoCredit($practiceId, $credit)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $practiceId;
         $params['amount'] = $credit;
@@ -51,7 +51,7 @@ class SmsCredit extends Base
     // This resets practo credit (free credit) to a given value
     public function resetPractoCredit($practiceId, $credit=0)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $practiceId;
         $params['credit'] = $credit;
@@ -61,7 +61,7 @@ class SmsCredit extends Base
 
     public function addWalletCredit($practiceId, $credit)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $practiceId;
         $params['amount'] = $credit;
@@ -71,7 +71,7 @@ class SmsCredit extends Base
 
     public function deductCredit($practiceId, $credit)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $practiceId;
         $params['amount'] = $credit;
@@ -89,7 +89,7 @@ class SmsCredit extends Base
      */
     public function deductWalletCredit($practiceId, $credit)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $practiceId;
         $params['amount'] = $credit;
@@ -108,7 +108,7 @@ class SmsCredit extends Base
      */
     public function deductHelloCallCost($practiceId, $callDurationInMins, $callType = 'inbound')
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $practiceId;
         $params['call_duration_mins'] = $callDurationInMins;
@@ -126,7 +126,7 @@ class SmsCredit extends Base
      */
     public function getCredits($pid)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $pid;
         $result = $client->get("/smscredit/get_credit", $params);
@@ -142,7 +142,7 @@ class SmsCredit extends Base
      */
     public function isPracticeExist($pid)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = [];
         $params['pid'] = $pid;
         $result = $client->get("/smscredit/is_practice_exist", $params);
@@ -167,7 +167,7 @@ class SmsCredit extends Base
 
     public function insertPracticeCredit($practiceId, $credit, $currency, $planId, $helloPlan, $walletCredit)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = [];
         $params['pid'] = $practiceId;
         $params['credit'] = $credit;

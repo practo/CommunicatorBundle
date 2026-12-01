@@ -73,7 +73,7 @@ class SmsGenericPromotional extends Base
 
     public function getMessageLogBySurveyId($surveyId)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['reference_id'] = $surveyId;
         $params['sms_types'] = array('SURVEY_SMS');
@@ -95,7 +95,7 @@ class SmsGenericPromotional extends Base
     public function getMessagesByReferenceIdAndType($referenceId, $referenceType, $smsTypes,
         $startDate, $endDate)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array(
             'reference_type' => $referenceType,
             'reference_id'   => $referenceId,
@@ -110,7 +110,7 @@ class SmsGenericPromotional extends Base
 
     public function isMsgSentOfTypeForRecipient($messageType, $mobile)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['message_type'] = $messageType;
         $params['mobile'] = $mobile;
@@ -131,7 +131,7 @@ class SmsGenericPromotional extends Base
      */
     public function getMessageCountByType($messageType, $startDate, $endDate, $status)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = [
             'message_type' => $messageType,
             'start_date'   => $startDate,
@@ -153,7 +153,7 @@ class SmsGenericPromotional extends Base
      */
     public function getMessageCountByReferenceIds($referenceIds, $smsTypes)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['reference_ids'] = $referenceIds;
         $params['sms_types'] = $smsTypes;
