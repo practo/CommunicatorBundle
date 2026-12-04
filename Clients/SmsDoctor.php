@@ -78,7 +78,7 @@ class SmsDoctor extends Base
 
     public function searchSmsByPracticeId($pid, $sendDate, $smsTypes)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $pid;
         $params['send_date'] = $sendDate;
@@ -89,7 +89,7 @@ class SmsDoctor extends Base
 
     public function getFailedMessages($pid, $startDate, $endDate)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $pid;
         $params['start_date'] = $startDate;
@@ -101,7 +101,7 @@ class SmsDoctor extends Base
     public function getMessagesByDeliveryStatus($pid, $startDate,
                                                 $endDate, $smsTypes, $status)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $pid;
         $params['start_date'] = $startDate;
@@ -115,7 +115,7 @@ class SmsDoctor extends Base
     public function getMessagesByFailureReason($pid, $startDate,
                                                $endDate, $smsTypes)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $pid;
         $params['start_date'] = $startDate;
@@ -127,7 +127,7 @@ class SmsDoctor extends Base
 
     public function getMessagesByApplication($startDate, $endDate)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['start_date'] = $startDate;
         $params['end_date'] = $endDate;
@@ -137,7 +137,7 @@ class SmsDoctor extends Base
 
     public function getMessagesByPidGroupedByApp($pid, $startDate, $endDate)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $pid;
         $params['start_date'] = $startDate;
@@ -148,7 +148,7 @@ class SmsDoctor extends Base
 
     public function getRetriedMessagesForId($smsId)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['sms_id'] = $smsId;
         $result = $client->get("/doctorsms/get_retried_messages_for_smsid", $params);
@@ -199,7 +199,7 @@ class SmsDoctor extends Base
 
     public function getMessagesByDateRange($pid, $startDate, $endDate)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['pid'] = $pid;
         $params['start_date'] = $startDate;

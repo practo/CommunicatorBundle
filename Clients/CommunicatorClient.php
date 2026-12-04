@@ -5,10 +5,35 @@ namespace Practo\CommunicatorBundle\Clients;
 class CommunicatorClient {
     private $_communicator_base_uri;
     private $_communicator_api_key;
+    private $_service;
 
-    public function __construct($communicator_base_uri, $communicator_api_key) {
+    /**
+     * @param string      $communicator_base_uri
+     * @param string      $communicator_api_key  Secret used to sign X-AUTH-TOKEN
+     * @param string|null $service               When set, sent as the `service` header so
+     *                                           communicator verifies the token against this
+     *                                           service's own signing key instead of the
+     *                                           global API key.
+     */
+    public function __construct($communicator_base_uri, $communicator_api_key, $service = null) {
         $this->_communicator_base_uri = $communicator_base_uri;
         $this->_communicator_api_key = $communicator_api_key;
+        $this->_service = $service;
+    }
+
+    /**
+     * Adds the `service` header when a service name was given.
+     *
+     * @param array $headers
+     *
+     * @return array
+     */
+    private function addServiceHeader(array $headers) {
+        if (!empty($this->_service)) {
+            $headers[] = 'service: '.$this->_service;
+        }
+
+        return $headers;
     }
 
     public function generateNonce(){
@@ -28,10 +53,10 @@ class CommunicatorClient {
         curl_setopt($ch, CURLOPT_URL, $api_url);
         curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
         curl_setopt ($ch , CURLOPT_RETURNTRANSFER , 1 );
-        $headers = array(
+        $headers = $this->addServiceHeader(array(
             'nonce: '.$nonce,
             'X-AUTH-TOKEN: '.$auth_token
-        );
+        ));
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         $featureSet = curl_exec($ch);
         $responseCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -143,9 +168,9 @@ class CommunicatorClient {
         $nonce = $this->generateNonce();
         $auth_token = hash('sha256', $api_secret_key.$nonce);
 
-        return array(
+        return $this->addServiceHeader(array(
             'nonce: '.$nonce,
             'X-AUTH-TOKEN: '.$auth_token,
-        );
+        ));
     }
 }

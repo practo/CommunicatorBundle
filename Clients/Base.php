@@ -9,6 +9,61 @@ class Base
     protected $_domain;
     protected $request;
 
+    /**
+     * Per-service auth (PLAT-2408). Off by default, so the HTTP calls keep
+     * signing with the global communicator.api.secret and send no `service`
+     * header until the consuming app sets communicator.api.use_service_auth.
+     */
+    protected $_useServiceAuth = false;
+    protected $_serviceAuthName;
+    protected $_serviceAuthSecretKey;
+
+    /**
+     * @param bool   $enabled       communicator.api.use_service_auth
+     * @param string $appName       communicator.api.app_name, sent as the `service` header
+     * @param string $serviceSecret communicator.api.v2_secret, this app's own signing key
+     */
+    public function setServiceAuth($enabled, $appName, $serviceSecret)
+    {
+        $this->_useServiceAuth = filter_var($enabled, FILTER_VALIDATE_BOOLEAN);
+        if (!$this->_useServiceAuth) {
+            return;
+        }
+
+        if (empty($serviceSecret)) {
+            throw new \InvalidArgumentException(
+                'communicator.api.use_service_auth is enabled but communicator.api.v2_secret is empty'
+            );
+        }
+
+        $this->_serviceAuthName = Helper::getValidAppName($appName);
+        $this->_serviceAuthSecretKey = $serviceSecret;
+    }
+
+    /**
+     * Client for communicator's nonce + X-AUTH-TOKEN endpoints.
+     *
+     * With service auth enabled, the request carries the `service` header and is
+     * signed with this app's own key. Otherwise it behaves as before: no header,
+     * signed with the key passed in (the global API secret).
+     *
+     * @param string $legacySecretKey
+     *
+     * @return CommunicatorClient
+     */
+    protected function createCommunicatorClient($legacySecretKey)
+    {
+        if ($this->_useServiceAuth) {
+            return new CommunicatorClient(
+                $this->getCommunicatorUri(),
+                $this->_serviceAuthSecretKey,
+                $this->_serviceAuthName
+            );
+        }
+
+        return new CommunicatorClient($this->getCommunicatorUri(), $legacySecretKey);
+    }
+
     public function setRequest(RequestStack $requestStack)
     {
         $this->request = $requestStack->getCurrentRequest();

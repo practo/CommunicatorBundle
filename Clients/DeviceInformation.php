@@ -18,7 +18,7 @@ class DeviceInformation extends Base
 
     public function getDeviceInformation($accountId)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = array();
         $params['account_id'] = $accountId;
         $result = $client->get("/deviceinformation/get_device_information", $params);

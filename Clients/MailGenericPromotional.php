@@ -141,7 +141,7 @@ class MailGenericPromotional extends Base
      */
     public function getMailCountByType($mailType, $startDate, $endDate, $deliveryStatus)
     {
-        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
+        $client = $this->createCommunicatorClient($this->_apiSecretKey);
         $params = [
             'mail_type'       => $mailType,
             'start_date'      => $startDate,
