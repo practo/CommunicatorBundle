@@ -73,25 +73,6 @@ communicator.api.app_name: replace-with-application-name
 communicator.s3.bucket: attachment-bucket-name
 ```
 
-Per-service auth for HTTP calls
--------------------------------
-
-By default the HTTP calls this bundle makes to communicator (message and mail
-lookups, SMS credit, device information, WhatsApp lookups) are signed with the
-shared `communicator.api.secret` and send no `service` header. Communicator is
-retiring that shared key (PLAT-2408), so each app should switch to its own key:
-
-```
-communicator.api.app_name: FABRIC              # your app; sent as the `service` header
-communicator.api.v2_secret: <your app's key>   # must equal SIGNING_KEYS[<app_name lowercased>] in communicator
-communicator.api.use_service_auth: true        # defaults to false
-```
-
-Turn it on only after confirming your `v2_secret` matches communicator's entry for
-your app name, or communicator will reject the calls with 403. Setting it back to
-`false` restores the old behaviour. Queue-based sends, push endpoints and
-WhatsApp consent calls are not affected by this flag.
-
 Version Control
 ---------------
 

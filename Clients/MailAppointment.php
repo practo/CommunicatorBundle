@@ -103,7 +103,7 @@ class MailAppointment extends Base
 
     public function getMailsByAppointmentId($apptId, $mailTypes)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = array();
         $params['appointment_id'] = $apptId;
         $params['mail_types'] = $mailTypes;

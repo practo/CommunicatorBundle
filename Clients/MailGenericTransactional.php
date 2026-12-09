@@ -212,7 +212,7 @@ class MailGenericTransactional extends Base
      */
     public function getMailCountByType($mailType, $startDate, $endDate, $deliveryStatus)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = [
             'mail_type'       => $mailType,
             'start_date'      => $startDate,
@@ -237,7 +237,7 @@ class MailGenericTransactional extends Base
     public function getMailsByReferenceIdAndType($referenceId, $referenceType, $mailTypes,
                                                  $startDate, $endDate)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = array(
             'reference_type' => $referenceType,
             'reference_id'   => $referenceId,

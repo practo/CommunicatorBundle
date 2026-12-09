@@ -48,7 +48,7 @@ class SmsAppointment extends Base
 
     public function getMessagesByAppointmentId($apptId, $smsTypes)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = array();
         $params['appointment_id'] = $apptId;
         $params['sms_types'] = $smsTypes;
