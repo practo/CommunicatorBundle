@@ -97,7 +97,7 @@ class WhatsappGenericTransactional extends Base
      */
     public function getByTransactionId($transactionId)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = [
             'transaction_id' => $transactionId
         ];
@@ -116,7 +116,7 @@ class WhatsappGenericTransactional extends Base
      */
     public function getByRayPracticeId($rayPracticeID, $initiatedAfter, $initiatedBefore, $statusList)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = [
             'ray_practice_id' => $rayPracticeID,
             'initiated_after' => $initiatedAfter,
@@ -179,7 +179,7 @@ class WhatsappGenericTransactional extends Base
      */
     public function getByRefIdAndType($referenceId, $referenceType, $startDate, $endDate)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = [
             'reference_id' => $referenceId,
             'reference_type' => $referenceType,

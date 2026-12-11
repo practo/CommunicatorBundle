@@ -107,7 +107,7 @@ class MailDoctor extends Base
 
     public function searchMailByPracticeId($pid, $sendDate)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = array();
         $params['pid'] = $pid;
         $params['send_date'] = $sendDate;
@@ -117,7 +117,7 @@ class MailDoctor extends Base
 
     public function getMailByDateRange($pid, $startDate, $endDate)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = array();
         $params['pid'] = $pid;
         $params['start_date'] = $startDate;
@@ -128,7 +128,7 @@ class MailDoctor extends Base
 
     public function getMailByApplication($startDate, $endDate)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = array();
         $params['start_date'] = $startDate;
         $params['end_date'] = $endDate;
@@ -138,7 +138,7 @@ class MailDoctor extends Base
 
     public function getMailByPidGroupedByApp($pid, $startDate, $endDate)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = array();
         $params['pid'] = $pid;
         $params['start_date'] = $startDate;
@@ -149,7 +149,7 @@ class MailDoctor extends Base
 
     public function getMailById($mailId)
     {
-        $client = $this->createCommunicatorClient($this->_apiSecretKey);
+        $client = new CommunicatorClient($this->getCommunicatorUri(), $this->_apiSecretKey);
         $params = array();
         $params['doc_mail_id'] = $mailId;
         $result = $client->get("/doctormail/get_mail_by_id", $params);
