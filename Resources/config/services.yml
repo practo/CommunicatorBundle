@@ -48,10 +48,6 @@ parameters:
     # Override in the app's parameters.yml once its v2_secret matches the entry
     # for its app name in communicator's SIGNING_KEYS.
     communicator.api.use_service_auth: false
-    # Optional: name to send as the `service` header when it differs from
-    # communicator.api.app_name (e.g. DOSE for an app whose app_name is ORDER).
-    # Leave empty to send app_name.
-    communicator.api.service_name: ~
     legacy_queue.sqs_spool_dir: ~
 
     #communicator_config
@@ -67,7 +63,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.mail_doctor:
     class: '%practo_communicator.mail_doctor.class%'
     arguments:
@@ -76,7 +72,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.mail_staff:
     class: '%practo_communicator.mail_staff.class%'
     arguments:
@@ -85,7 +81,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.mail_appointment:
     class: '%practo_communicator.mail_appointment.class%'
     arguments:
@@ -94,7 +90,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.mail_generic:
     class: '%practo_communicator.mail_generic.class%'
     arguments:
@@ -103,7 +99,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.mail_generic_promotional:
     class: '%practo_communicator.mail_generic_promotional.class%'
     arguments:
@@ -112,7 +108,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.mail_generic_transactional:
     class: '%practo_communicator.mail_generic_transactional.class%'
     arguments:
@@ -121,7 +117,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.sms_generic_transactional:
     class: '%practo_communicator.sms_generic_transactional.class%'
     arguments:
@@ -130,7 +126,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.sms_generic_promotional:
     class: '%practo_communicator.sms_generic_promotional.class%'
     arguments:
@@ -139,7 +135,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.sms_patient:
     class: '%practo_communicator.sms_patient.class%'
     arguments:
@@ -148,7 +144,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.sms_doctor:
     class: '%practo_communicator.sms_doctor.class%'
     arguments:
@@ -157,7 +153,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.sms_generic:
     class: '%practo_communicator.sms_generic.class%'
     arguments:
@@ -166,7 +162,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.sms_staff:
     class: '%practo_communicator.sms_staff.class%'
     arguments:
@@ -175,7 +171,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.sms_appointment:
     class: '%practo_communicator.sms_appointment.class%'
     arguments:
@@ -184,7 +180,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.sms_credit:
     class: '%practo_communicator.sms_credit.class%'
     arguments:
@@ -192,7 +188,7 @@ services:
       - '%communicator.api.secret%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.queue_factory:
     class: Practo\CommunicatorBundle\Queue\QueueFactory
     calls:
@@ -207,7 +203,7 @@ services:
       - '@practo_communicator.queue'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.whatsapp_generic_transactional:
     class: '%practo_communicator.whatsapp_generic_transactional.class%'
     arguments:
@@ -216,7 +212,7 @@ services:
       - '%communicator.api.app_name%'
     calls:
       - [ setRequest, [ '@request_stack' ]]
-      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%', '%communicator.api.service_name%' ]]
+      - [ setServiceAuth, [ '%communicator.api.use_service_auth%', '%communicator.api.app_name%', '%communicator.api.v2_secret%' ]]
   practo_communicator.push_ios_patient_transactional:
     class: '%practo_communicator.push_ios_patient_transactional.class%'
     arguments:

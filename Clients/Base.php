@@ -22,10 +22,8 @@ class Base
      * @param bool   $enabled       communicator.api.use_service_auth
      * @param string $appName       communicator.api.app_name, sent as the `service` header
      * @param string $serviceSecret communicator.api.v2_secret, this app's own signing key
-     * @param string|null $serviceName communicator.api.service_name, sent as the
-     *                                 `service` header instead of $appName when set
      */
-    public function setServiceAuth($enabled, $appName, $serviceSecret, $serviceName = null)
+    public function setServiceAuth($enabled, $appName, $serviceSecret)
     {
         $this->_useServiceAuth = filter_var($enabled, FILTER_VALIDATE_BOOLEAN);
         if (!$this->_useServiceAuth) {
@@ -38,14 +36,7 @@ class Base
             );
         }
 
-        // service_name lets an app sign as the name communicator already has a
-        // key for (e.g. DOSE) without changing app_name, which is also written
-        // into queued jobs and drives communicator's categories. Communicator
-        // validates the name itself, so it is not limited to getValidAppName.
-        $serviceName = trim((string) $serviceName);
-        $this->_serviceAuthName = $serviceName !== ''
-            ? strtoupper($serviceName)
-            : Helper::getValidAppName($appName);
+        $this->_serviceAuthName = Helper::getValidAppName($appName);
         $this->_serviceAuthSecretKey = $serviceSecret;
     }
 

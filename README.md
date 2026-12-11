@@ -87,16 +87,6 @@ communicator.api.v2_secret: <your app's key>   # must equal SIGNING_KEYS[<app_na
 communicator.api.use_service_auth: true        # defaults to false
 ```
 
-If communicator knows your app under a different name than `app_name` (for
-example dose-api's `app_name` is `ORDER` but its key is `SIGNING_KEYS['dose']`),
-set `communicator.api.service_name` to that name. It is sent as the `service`
-header and `v2_secret` must then equal communicator's key for that name.
-`app_name` itself is unchanged, so queued jobs keep their app name:
-
-```
-communicator.api.service_name: DOSE            # optional; defaults to app_name
-```
-
 Turn it on only after confirming your `v2_secret` matches communicator's entry for
 your app name, or communicator will reject the calls with 403. Setting it back to
 `false` restores the old behaviour. Queue-based sends, push endpoints and
